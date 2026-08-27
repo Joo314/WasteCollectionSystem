@@ -85,8 +85,7 @@ Authorization: Bearer {token}
 | POST | `/payout/generate-payouts` | VendorAdmin | Generate monthly payouts from completed transactions |
 | GET | `/admin/transactions` | VendorAdmin | All transactions, unfiltered |
 
-Full request/response schemas, error messages, and status codes are documented in
-[`docs/API_ENDPOINTS.md`](docs/API_ENDPOINTS.md).
+
 
 ## Getting Started
 
@@ -100,7 +99,7 @@ Full request/response schemas, error messages, and status codes are documented i
 4. Run the API — Swagger UI available at `/swagger`
 5. Register a `VendorAdmin` account first (with `OperatingArea` set) before
    testing vendor-scoped endpoints
-6. Import [`docs/WasteCollection.postman_collection.json`](docs/WasteCollection.postman_collection.json) into Postman
+
 
 ## Testing
 
@@ -126,8 +125,4 @@ vendor-scoped data access.
   than mapped to specific HTTP status codes via a global exception handler.
 
 ## Deliverables
-
-- [Database schema (SQL)](database/WasteCollection_Schema.sql)
-- [Postman collection](docs/WasteCollection.postman_collection.json)
-- [Full API reference](docs/API_ENDPOINTS.md)
 - Full source code + unit tests (`WasteCollection.Tests`)
