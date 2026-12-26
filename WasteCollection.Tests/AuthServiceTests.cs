@@ -6,7 +6,7 @@ using WasteCollection.Domain.DTOs;
 using WasteCollectoin.DAL.Repositories;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Identity;
-using MockQueryable.Moq;
+using MockQueryable;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 

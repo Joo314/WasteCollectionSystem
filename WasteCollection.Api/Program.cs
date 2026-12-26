@@ -7,6 +7,8 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.OpenApi.Models;
 using WasteCollectoin.DAL.Repositories;
+using WasteCollection.Api.Data;
+using WasteCollection.Api.Middleware;
 
 
 
@@ -88,14 +90,24 @@ builder.Services.AddScoped<IPayoutService, PayoutService>();
 builder.Services.AddScoped<IDriverScheduleService,DriverScheduleService>();
 var app = builder.Build();
 
+app.UseMiddleware<ErrorHandlingMiddleware>();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+
+    // Create the database and add the waste types on the first run
+    await DbSeeder.SeedAsync(app.Services);
 }
 
 app.UseHttpsRedirection();
+
+// Frontend pages in wwwroot
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseAuthentication();
 app.UseAuthorization();
 

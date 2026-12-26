@@ -1,6 +1,6 @@
 using Moq;
 using FluentAssertions;
-using MockQueryable.Moq;
+using MockQueryable;
 using WasteCollection.BLL.Services;
 using WasteCollection.Domain.Entities;
 using WasteCollectoin.DAL.Repositories;

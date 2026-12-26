@@ -1,6 +1,6 @@
 using Moq;
 using FluentAssertions;
-using MockQueryable.Moq;
+using MockQueryable;
 using WasteCollection.BLL.Services;
 using WasteCollection.Domain.DTOs;
 using WasteCollection.Domain.Entities;
@@ -34,6 +34,23 @@ namespace WasteCollection.Tests
                 _mockWasteTypeRepository.Object,
                 _mockTruckRepository.Object,
                 _mockTransactionRepository.Object);
+        }
+
+        [Fact]
+        public async Task GetDriversAsync_ReturnsOnlyDrivers()
+        {
+            var driver = new User { Id = Guid.NewGuid(), Name = "Omar", Role = "Driver" };
+            var users = new List<User>
+            {
+                driver,
+                new User { Id = Guid.NewGuid(), Name = "Mona", Role = "Citizen" }
+            }.BuildMock();
+            _mockUserRepository.Setup(r => r.Query()).Returns(users);
+
+            var result = await _sut.GetDriversAsync();
+
+            result.Should().ContainSingle();
+            result[0].Id.Should().Be(driver.Id);
         }
 
         #region GetVendorByUserIdAsync

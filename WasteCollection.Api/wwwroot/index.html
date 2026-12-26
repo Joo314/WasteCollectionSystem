@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waste Collection</title>
+  <link rel="icon" href="img/logo.svg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="img/logo.svg" alt="" width="42" height="44">Waste Collection</div>
+    <div id="user-bar" hidden>
+      <span id="hello"></span>
+      <button type="button" id="logout">Log out</button>
+    </div>
+  </header>
+
+  <dl id="numbers" hidden></dl>
+  <p id="message" role="status" hidden></p>
+
+  <main id="auth" hidden>
+    <div class="tiles" aria-hidden="true">
+      <div class="Plastic"><img src="img/plastic.svg" alt=""></div>
+      <div class="Paper"><img src="img/paper.svg" alt=""></div>
+      <div class="Glass"><img src="img/glass.svg" alt=""></div>
+      <div class="Metal"><img src="img/metal.svg" alt=""></div>
+    </div>
+    <div class="forms">
+      <form id="login-form">
+        <h1>Log in</h1>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button>Log in</button>
+        <p>New here? <button type="button" id="show-register" class="link">Create an account</button></p>
+      </form>
+      <form id="register-form" hidden>
+        <h1>Create an account</h1>
+        <label>Name <input name="name" maxlength="50" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" maxlength="100" autocomplete="email" required></label>
+        <label>Password <input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+        <label>I am a
+          <select name="role">
+            <option value="Citizen">Citizen</option>
+            <option value="VendorAdmin">Collection company</option>
+            <option value="Driver">Driver</option>
+          </select>
+        </label>
+        <label id="area-field" hidden>Operating area <select name="operatingArea" class="areas"></select></label>
+        <button>Create account</button>
+        <p>Have an account? <button type="button" id="show-login" class="link">Log in</button></p>
+      </form>
+    </div>
+  </main>
+
+  <main id="citizen" hidden>
+    <form id="request-form">
+      <fieldset>
+        <legend class="hidden-text">What are we collecting?</legend>
+        <div id="waste-types" class="materials"></div>
+      </fieldset>
+      <div class="request-bar">
+        <div class="weight">
+          <button type="button" id="less" aria-label="Less weight">&minus;</button>
+          <label><input name="weight" type="number" min="0.5" step="0.5" value="5" required aria-label="Weight in kilograms"> kg</label>
+          <button type="button" id="more" aria-label="More weight">+</button>
+        </div>
+        <label class="from">from <select name="location" class="areas"></select></label>
+        <button id="request-button">Collect it</button>
+      </div>
+    </form>
+    <section class="content"><h1>My requests</h1><div id="my-requests" class="list"></div></section>
+  </main>
+
+  <main id="vendor" class="content" hidden>
+    <section><h1>New requests in my area</h1><div id="pending" class="list"></div></section>
+    <section><h1>In progress, all companies</h1><div id="assigned" class="list"></div></section>
+    <form id="schedule-form">
+      <h1>Schedule a driver</h1>
+      <label>Driver <select name="driverId" id="schedule-driver" required></select></label>
+      <label>Area <select name="area" class="areas"></select></label>
+      <label>Date <input name="date" type="date" required></label>
+      <button>Add to schedule</button>
+    </form>
+    <section><h1>My completed pickups</h1><div id="transactions" class="list"></div></section>
+    <section><h1>My earnings by month</h1><div id="earnings" class="list"></div></section>
+  </main>
+
+  <main id="driver" class="content" hidden>
+    <section><h1>My pickups</h1><div id="driver-pickups" class="list"></div></section>
+    <section><h1>My schedule</h1><div id="driver-schedule" class="list"></div></section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/citizen.js"></script>
+  <script src="js/vendor.js"></script>
+  <script src="js/driver.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

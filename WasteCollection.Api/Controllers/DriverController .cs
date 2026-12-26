@@ -20,6 +20,14 @@ public class DriverController : ControllerBase
     [HttpPost("complete-pickup/{id}")]
     public async Task<IActionResult> CompletePickup(Guid id)
     {
+        var driverId = Guid.Parse(
+            User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+
+        // A driver can only complete a pickup that is assigned to them
+        var myRequests = await _driverService.GetMyRequestsAsync(driverId);
+        if (!myRequests.Any(r => r.Id == id))
+            return NotFound("Request not found");
+
         await _driverService.CompleteRequestAsync(id);
 
         return Ok("Request Completed Successfully");

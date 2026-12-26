@@ -61,6 +61,19 @@ namespace WasteCollection.BLL.Services
             await _requestRepository.SaveChangesAsync();
         }
 
+        public async Task<List<WasteTypeDTO>> GetWasteTypesAsync()
+        {
+            return await _wasteTypeRepository.Query()
+                .OrderBy(w => w.Name)
+                .Select(w => new WasteTypeDTO
+                {
+                    Id = w.Id,
+                    Name = w.Name,
+                    BasePricePerKg = w.BasePricePerKg
+                })
+                .ToListAsync();
+        }
+
         public async Task<List<WastePickupRequestDTO>> GetMyRequestsAsync(Guid citizenId)
         {
             var requests = await _requestRepository.Query()

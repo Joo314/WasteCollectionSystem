@@ -69,8 +69,10 @@ Authorization: Bearer {token}
 | POST | `/auth/register` | none | Create a Citizen, VendorAdmin, or Driver account |
 | POST | `/auth/login` | none | Returns a JWT |
 | POST | `/requests` | Citizen | Create a waste pickup request |
+| GET | `/requests/waste-types` | Citizen | List the waste types and their prices |
 | GET | `/requests/my` | Citizen | List the citizen's own requests |
 | GET | `/vendor/requests/pending` | VendorAdmin | Pending requests in the vendor's operating area |
+| GET | `/vendor/drivers` | VendorAdmin | List the drivers |
 | POST | `/vendor/assign-driver/{requestId}` | VendorAdmin | Assign a driver to a request |
 | GET | `/vendor/transactions` | VendorAdmin | This vendor's own transactions only |
 | GET | `/vendor/payout-summary` | VendorAdmin | This vendor's own monthly payout summary only |
@@ -90,16 +92,25 @@ Authorization: Bearer {token}
 ## Getting Started
 
 1. Clone the repo
-2. Copy `appsettings.example.json` to `appsettings.json` and fill in your
-   connection string and JWT secret
-3. Apply migrations:
-   ```bash
-   dotnet ef database update --startup-project WasteCollection.Api/WasteCollection.Api
-   ```
-4. Run the API — Swagger UI available at `/swagger`
-5. Register a `VendorAdmin` account first (with `OperatingArea` set) before
-   testing vendor-scoped endpoints
+2. Check `DefaultConnection` in `WasteCollection.Api/appsettings.json`. It uses
+   the local SQL Server by default
+3. Open `WasteCollection.Api.sln` and run the `WasteCollection.Api` project. The
+   first run creates the database and adds four waste types
+4. The website opens in the browser, and Swagger UI is at `/swagger`
 
+## Frontend
+
+A simple website in `WasteCollection.Api/wwwroot`, written in plain HTML, CSS, and
+JavaScript. It calls the API with `fetch` and sends the JWT with every request.
+
+| Page | What the user can do |
+|---|---|
+| Citizen | Request a pickup and follow its status, company, and driver |
+| Collection company | Accept requests in its area, assign and schedule drivers, and see its earnings |
+| Driver | See assigned pickups, complete them, and check the schedule |
+
+To try it, create one account of each type. The company and the pickup request
+must use the same area.
 
 ## Testing
 
@@ -121,8 +132,8 @@ vendor-scoped data access.
 - There is no dedicated `Admin` role separate from `VendorAdmin`; the
   vendor-scoped `/vendor/transactions` endpoint is the recommended one for
   day-to-day use over the unscoped `/admin/transactions`.
-- Business rule violations are currently thrown as generic exceptions rather
-  than mapped to specific HTTP status codes via a global exception handler.
+- Trucks can only be added in the database, so waste types that need a special
+  truck cannot be assigned from the website.
 
 ## Deliverables
 - Full source code + unit tests (`WasteCollection.Tests`)
