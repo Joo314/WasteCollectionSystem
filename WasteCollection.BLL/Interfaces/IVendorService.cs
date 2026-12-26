@@ -13,6 +13,7 @@ namespace WasteCollection.BLL.Interfaces
     {
         Task<List<PendingReuestDTO>> GetPendingRequestsAsync(Guid vendorId);
         Task AssignDriverAsync(Guid requestId, Guid driverId);
+        Task<List<DriverDTO>> GetDriversAsync();
         Task<List<AssignedRequestDTO>> GetAssignedRequestsAsync();
         Task AcceptRequestAsync(Guid requestId, Guid vendorId);
 

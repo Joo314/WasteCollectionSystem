@@ -1,6 +1,6 @@
 using Moq;
 using FluentAssertions;
-using MockQueryable.Moq;
+using MockQueryable;
 using WasteCollection.BLL.Services;
 using WasteCollection.Domain.DTOs;
 using WasteCollection.Domain.Entities;
@@ -21,6 +21,22 @@ namespace WasteCollection.Tests
             _mockwasteTypeRepository = new Mock<IGenericRepository<WasteType>>();
             _mockpricingRuleRepository = new Mock<IGenericRepository<PricingRule>>();
             _sut = new RequestService(_mockrequestRepository.Object, _mockwasteTypeRepository.Object, _mockpricingRuleRepository.Object);
+        }
+
+        [Fact]
+        public async Task GetWasteTypesAsync_ReturnsTypesSortedByName()
+        {
+            var wasteTypes = new List<WasteType>
+            {
+                new WasteType { Id = Guid.NewGuid(), Name = "Plastic", BasePricePerKg = 3m },
+                new WasteType { Id = Guid.NewGuid(), Name = "Glass", BasePricePerKg = 2m }
+            }.BuildMock();
+            _mockwasteTypeRepository.Setup(r => r.Query()).Returns(wasteTypes);
+
+            var result = await _sut.GetWasteTypesAsync();
+
+            result.Select(w => w.Name).Should().Equal("Glass", "Plastic");
+            result[0].BasePricePerKg.Should().Be(2m);
         }
 
         #region CreateRequestAsync

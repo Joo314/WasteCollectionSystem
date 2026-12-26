@@ -12,5 +12,7 @@ namespace WasteCollection.BLL.Interfaces
         Task CreateRequestAsync(Guid citizenId, CreateWastePickupRequestDTO dto);
 
         Task<List<WastePickupRequestDTO>> GetMyRequestsAsync(Guid citizenId);
+
+        Task<List<WasteTypeDTO>> GetWasteTypesAsync();
     }
 }

@@ -67,7 +67,7 @@ namespace WasteCollection.BLL.Services
 
             request.Status = "Completed";
 
-            decimal commission = request.Price * 0.15m;
+            decimal commission = Math.Round(request.Price * 0.15m, 2);
             decimal vendorAmount = request.Price - commission;
 
             var transaction = new Transaction

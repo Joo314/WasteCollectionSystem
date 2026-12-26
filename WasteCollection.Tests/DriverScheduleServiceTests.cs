@@ -1,6 +1,6 @@
 using Moq;
 using FluentAssertions;
-using MockQueryable.Moq;
+using MockQueryable;
 using WasteCollection.BLL.Services;
 using WasteCollection.Domain.DTOs;
 using WasteCollection.Domain.Entities;
@@ -19,7 +19,7 @@ namespace WasteCollection.Tests
             _mockScheduleRepository = new Mock<IGenericRepository<DriverSchedule>>();
             _mockUserRepository = new Mock<IGenericRepository<User>>();
 
-            _sut = new DriverScheduleService(_mockScheduleRepository.Object, _mockUserRepository.Object);
+            _sut = new DriverScheduleService(_mockUserRepository.Object, _mockScheduleRepository.Object);
         }
 
         #region AddScheduleAsync

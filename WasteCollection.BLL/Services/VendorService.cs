@@ -106,6 +106,15 @@ namespace WasteCollection.BLL.Services
             await _requestRepository.SaveChangesAsync();
         }
 
+        public async Task<List<DriverDTO>> GetDriversAsync()
+        {
+            return await _userRepository.Query()
+                .Where(u => u.Role == "Driver")
+                .OrderBy(u => u.Name)
+                .Select(u => new DriverDTO { Id = u.Id, Name = u.Name })
+                .ToListAsync();
+        }
+
         public async Task<List<AssignedRequestDTO>> GetAssignedRequestsAsync()
         {
             return await _requestRepository.Query()

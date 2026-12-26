@@ -34,6 +34,12 @@ public class VendorController : ControllerBase
         return Ok(requests);
     }
 
+    [HttpGet("drivers")]
+    public async Task<IActionResult> GetDrivers()
+    {
+        return Ok(await _vendorService.GetDriversAsync());
+    }
+
     [HttpPost("assign-driver/{requestId}")]
     public async Task<IActionResult> AssignDriver(Guid requestId, [FromBody] AssignDriverDTO dto)
     {
@@ -71,11 +77,14 @@ public class VendorController : ControllerBase
     }
 
     [HttpPost("accept-request/{requestId}")]
-    public async Task<IActionResult> AcceptRequest(
-        Guid requestId,
-        [FromBody] AcceptRequestDTO dto)
+    public async Task<IActionResult> AcceptRequest(Guid requestId)
     {
-        await _vendorService.AcceptRequestAsync(requestId, dto.VendorId);
+        // The vendor comes from the token, so a vendor cannot accept for another vendor
+        var vendor = await GetCurrentVendorAsync();
+        if (vendor == null)
+            return NotFound("Vendor not found");
+
+        await _vendorService.AcceptRequestAsync(requestId, vendor.Id);
         return Ok("Request accepted successfully");
     }
 

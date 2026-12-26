@@ -1,6 +1,6 @@
 using Moq;
 using FluentAssertions;
-using MockQueryable.Moq;
+using MockQueryable;
 using WasteCollection.BLL.Services;
 using WasteCollection.Domain.Entities;
 using WasteCollectoin.DAL.Repositories;
@@ -31,7 +31,7 @@ namespace WasteCollection.Tests
         [Fact]
         public async Task CompleteRequestAsync_RequestNotFound_ThrowsException()
         {
-            _mockRequestRepository.Setup(r => r.GetByIdAsync(It.IsAny<Guid>())).ReturnsAsync((WastePickupRequest?)null);
+            _mockRequestRepository.Setup(r => r.Query()).Returns(new List<WastePickupRequest>().BuildMock());
 
             Func<Task> act = async () => await _sut.CompleteRequestAsync(Guid.NewGuid());
 
@@ -42,7 +42,7 @@ namespace WasteCollection.Tests
         public async Task CompleteRequestAsync_AlreadyCompleted_ThrowsException()
         {
             var request = new WastePickupRequest { Id = Guid.NewGuid(), Status = "Completed" };
-            _mockRequestRepository.Setup(r => r.GetByIdAsync(request.Id)).ReturnsAsync(request);
+            _mockRequestRepository.Setup(r => r.Query()).Returns(new List<WastePickupRequest> { request }.BuildMock());
 
             Func<Task> act = async () => await _sut.CompleteRequestAsync(request.Id);
 
@@ -59,7 +59,7 @@ namespace WasteCollection.Tests
                 DriverId = null,
                 VendorId = Guid.NewGuid()
             };
-            _mockRequestRepository.Setup(r => r.GetByIdAsync(request.Id)).ReturnsAsync(request);
+            _mockRequestRepository.Setup(r => r.Query()).Returns(new List<WastePickupRequest> { request }.BuildMock());
 
             Func<Task> act = async () => await _sut.CompleteRequestAsync(request.Id);
 
@@ -76,7 +76,7 @@ namespace WasteCollection.Tests
                 DriverId = Guid.NewGuid(),
                 VendorId = null
             };
-            _mockRequestRepository.Setup(r => r.GetByIdAsync(request.Id)).ReturnsAsync(request);
+            _mockRequestRepository.Setup(r => r.Query()).Returns(new List<WastePickupRequest> { request }.BuildMock());
 
             Func<Task> act = async () => await _sut.CompleteRequestAsync(request.Id);
 
@@ -93,7 +93,7 @@ namespace WasteCollection.Tests
                 DriverId = Guid.NewGuid(),
                 VendorId = Guid.NewGuid()
             };
-            _mockRequestRepository.Setup(r => r.GetByIdAsync(request.Id)).ReturnsAsync(request);
+            _mockRequestRepository.Setup(r => r.Query()).Returns(new List<WastePickupRequest> { request }.BuildMock());
 
             Func<Task> act = async () => await _sut.CompleteRequestAsync(request.Id);
 
@@ -112,7 +112,7 @@ namespace WasteCollection.Tests
                 VendorId = vendorId,
                 Price = 100m
             };
-            _mockRequestRepository.Setup(r => r.GetByIdAsync(request.Id)).ReturnsAsync(request);
+            _mockRequestRepository.Setup(r => r.Query()).Returns(new List<WastePickupRequest> { request }.BuildMock());
 
             var emptyTransactions = new List<Transaction>().BuildMock();
             _mockTransactionRepository.Setup(r => r.Query()).Returns(emptyTransactions);
@@ -149,7 +149,7 @@ namespace WasteCollection.Tests
                 VendorId = Guid.NewGuid(),
                 Price = 100m
             };
-            _mockRequestRepository.Setup(r => r.GetByIdAsync(request.Id)).ReturnsAsync(request);
+            _mockRequestRepository.Setup(r => r.Query()).Returns(new List<WastePickupRequest> { request }.BuildMock());
 
             var existingTransactions = new List<Transaction>
             {

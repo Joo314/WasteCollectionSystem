@@ -29,6 +29,12 @@ public class RequestController : ControllerBase
         return Ok("Request created successfully");
     }
 
+    [HttpGet("waste-types")]
+    public async Task<IActionResult> GetWasteTypes()
+    {
+        return Ok(await _requestService.GetWasteTypesAsync());
+    }
+
     [HttpGet("my")]
     public async Task<IActionResult> GetMyRequests()
     {
