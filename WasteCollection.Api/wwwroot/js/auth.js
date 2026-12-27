@@ -15,8 +15,8 @@ $("show-register").addEventListener("click", () => showForm("register"));
 $("show-login").addEventListener("click", () => showForm("login"));
 
 // Only a company has an operating area
-$("register-form").elements.role.addEventListener("change", event => {
-  $("area-field").hidden = event.target.value !== "VendorAdmin";
+$("register-form").addEventListener("change", event => {
+  if (event.target.name === "role") $("area-field").hidden = event.target.value !== "VendorAdmin";
 });
 
 onSubmit("login-form", async (data, form) => {

@@ -20,7 +20,7 @@ function materialChoice(type, index) {
 
   const label = element("label", "", "material " + type.name);
   label.append(input, element("strong", type.name), element("span", money(type.basePricePerKg) + " per kg"),
-    materialImage(type.name), element("span", "", "tag"));
+    materialImage(type.name), element("span", "", "check"));
   return label;
 }
 
@@ -51,7 +51,7 @@ function statusText(request) {
 
 async function loadMyRequests() {
   const requests = newestFirst(await api("/requests/my"));
-  drawPickups("my-requests", requests, r => pickupRow(r, `${statusText(r)}, ${localDay(r.createdAt)}`),
+  drawPickups("my-requests", requests, r => pickupRow(r, `${statusText(r)}, ${localDay(r.createdAt)}`, progress(r.status)),
     "You have no requests yet. Choose a material above to send your first one.");
 }
 
