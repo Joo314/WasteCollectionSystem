@@ -59,6 +59,9 @@ async function loadMoney() {
   return transactions.reduce((sum, t) => sum + t.vendorAmount, 0);
 }
 
+// A driver cannot be scheduled for a day that has passed
+$("schedule-form").elements.date.min = new Date().toLocaleDateString("en-CA");
+
 onSubmit("schedule-form", async data => {
   await api("/driverschedule", "POST", data);
   showMessage("The driver was added to the schedule.");

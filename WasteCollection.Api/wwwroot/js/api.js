@@ -29,7 +29,12 @@ async function api(path, method = "GET", body = null) {
   return data;
 }
 
+let messageTimer;
+
+// Good news leaves after 6 seconds. An error stays until the next action
 function showMessage(text, isError = false) {
+  clearTimeout(messageTimer);
+  if (text && !isError) messageTimer = setTimeout(() => showMessage(""), 6000);
   $("message").textContent = text;
   $("message").className = isError ? "error" : "";
   $("message").hidden = !text;

@@ -10,7 +10,7 @@ async function loadPickups() {
   showNumbers({ "To collect": left, "Collected": pickups.length - left });
 
   drawPickups("driver-pickups", pickups, p =>
-    pickupRow(p, `${p.location}, for ${p.citizenName}`, p.status === "Assigned" ? completeButton(p) : element("span", "Collected")),
+    pickupRow(p, `${p.location}, for ${p.citizenName}`, p.status === "Assigned" ? completeButton(p) : progress(p.status)),
     "No pickups are assigned to you yet.");
 }
 

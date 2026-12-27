@@ -11,17 +11,27 @@ function materialImage(name) {
 
 // action: an optional button or form at the end of the row
 function pickupRow(pickup, details, action) {
-  const icon = element("span", "", "icon " + pickup.wasteTypeName);
+  const icon = element("span", "", "icon");
   icon.append(materialImage(pickup.wasteTypeName));
 
   const weight = pickup.weight ? `, ${pickup.weight} kg` : "";
   const text = element("div", "", "text");
-  text.append(element("h2", pickup.wasteTypeName + weight), element("p", details));
+  text.append(element("h3", pickup.wasteTypeName + weight), element("p", details));
 
-  const row = element("article", "", "pickup " + (pickup.status || "Pending"));
+  const row = element("article", "", `pickup ${pickup.wasteTypeName} ${pickup.status || "Pending"}`);
   row.append(icon, text, element("strong", money(pickup.price)));
   if (action) row.append(action);
   return row;
+}
+
+// Shows how far a request has gone. The row has the material's color, so the steps use it too
+const STEPS = { Pending: "Requested", Assigned: "On the way", Completed: "Collected" };
+
+function progress(status) {
+  const reached = Object.keys(STEPS).indexOf(status);
+  const list = element("ol", "", "steps");
+  list.append(...Object.values(STEPS).map((name, index) => element("li", name, index <= reached ? "done" : "")));
+  return list;
 }
 
 function drawPickups(id, rows, makeRow, emptyText) {
